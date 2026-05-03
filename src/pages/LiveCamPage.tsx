@@ -12,7 +12,8 @@ export default function LiveCamPage() {
   // Fetch current status
   const fetchStatus = async () => {
     try {
-      const resp = await fetch('/api/camera/mobile/status');
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+      const resp = await fetch(`${baseUrl}/api/camera/mobile/status`);
       const data = await resp.json();
       setCurrentStatus(data);
       if (data.url && !url) setUrl(data.url);
@@ -30,7 +31,8 @@ export default function LiveCamPage() {
   const handleUpdateUrl = async () => {
     setIsUpdating(true);
     try {
-      const resp = await fetch('/api/camera/mobile/url', {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+      const resp = await fetch(`${baseUrl}/api/camera/mobile/url`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
@@ -45,7 +47,7 @@ export default function LiveCamPage() {
     }
   };
 
-  const streamUrl = currentStatus?.url ? `/api/admin/stream/99` : '';
+  const streamUrl = currentStatus?.url ? `${import.meta.env.VITE_API_BASE_URL || ''}/api/admin/stream/99` : '';
 
   return (
     <div className="flex-1 bg-[#F0ECF9] py-8 px-4 sm:px-6 lg:px-8">
@@ -214,7 +216,8 @@ export default function LiveCamPage() {
                        <div className="grid grid-cols-2 gap-3">
                          <button 
                            onClick={async () => {
-                             await fetch('/api/admin/gate-control', {
+                             const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+                             await fetch(`${baseUrl}/api/admin/gate-control`, {
                                method: 'POST',
                                headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('admin_token')}`},
                                body: JSON.stringify({ placeType: currentStatus?.placeType, action: 'open' })

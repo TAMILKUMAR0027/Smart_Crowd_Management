@@ -108,14 +108,16 @@ export function getAdminInfo(): AdminInfo | null {
 
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getAdminToken();
+  const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'ngrok-skip-browser-warning': 'true',
     ...(options.headers as Record<string, string> | undefined),
   };
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
-  const res = await fetch(`/api/admin${path}`, {
+  const res = await fetch(`${baseUrl}/api/admin${path}`, {
     ...options,
     headers,
   });
@@ -132,9 +134,13 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
 }
 
 export async function adminLogin(email: string, password: string): Promise<AdminLoginResponse> {
-  const res = await fetch('/api/admin/login', {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+  const res = await fetch(`${baseUrl}/api/admin/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 
+      'Content-Type': 'application/json',
+      'ngrok-skip-browser-warning': 'true'
+    },
     body: JSON.stringify({ email, password }),
   });
   if (!res.ok) {

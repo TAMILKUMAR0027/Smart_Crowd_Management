@@ -188,7 +188,7 @@ export default function AdminCamerasPage() {
                    </div>
 
                   <img
-                    src={`/api/admin/stream/${cam.id}`}
+                    src={`${import.meta.env.VITE_API_BASE_URL || ''}/api/admin/stream/${cam.id}`}
                     alt={cam.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
                     onError={(e) => {

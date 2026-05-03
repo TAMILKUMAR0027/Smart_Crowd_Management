@@ -33,9 +33,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const sendOtp = useCallback(async (mobile: string): Promise<boolean> => {
     // TODO: call backend POST /api/auth/send-otp
     try {
-      const res = await fetch('/api/auth/send-otp', {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+      const res = await fetch(`${baseUrl}/api/auth/send-otp`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true'
+        },
         body: JSON.stringify({ mobile }),
       });
       if (!res.ok) {
@@ -53,9 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (mobile: string, otp: string): Promise<boolean> => {
     // TODO: call backend POST /api/auth/login
     try {
-      const res = await fetch('/api/auth/login', {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+      const res = await fetch(`${baseUrl}/api/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true'
+        },
         body: JSON.stringify({ mobile, otp }),
       });
       if (res.ok) {
@@ -84,9 +92,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(async (name: string, mobile: string, otp: string): Promise<boolean> => {
     // TODO: call backend POST /api/auth/register
     try {
-      const res = await fetch('/api/auth/register', {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+      const res = await fetch(`${baseUrl}/api/auth/register`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true'
+        },
         body: JSON.stringify({ name, mobile, otp }),
       });
       if (res.ok) {
