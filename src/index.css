@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Smart City Crowd / CrowdAi palette */
+  --color-header: #5B167D;
+  --color-header-dark: #4a1266;
+  --color-body: #F5F5F7;
+  --color-body-light: #FFFFFF;
+  --color-accent-primary: #5B167D;
+  --color-accent-muted: #6E44A3;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --shadow-premium: 0 10px 15px -3px rgba(91, 22, 125, 0.1), 0 4px 6px -2px rgba(91, 22, 125, 0.05);
+}
+
+@layer base {
+  body {
+    @apply antialiased font-sans text-accent-primary bg-body selection:bg-accent-primary selection:text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-white/70 border border-white/20 shadow-glass;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-md bg-header/80 border border-white/10 shadow-glass;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-premium hover:-translate-y-1;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-body;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent-muted/30 rounded-full hover:bg-accent-muted/50 transition-colors;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
